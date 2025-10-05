@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  min-height: 240px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  background: linear-gradient(135deg, #ff9900, #ff7700);
+  color: white;
+  padding: 10px 14px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.refresh-btn {
+  position: absolute;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(180deg);
+}
+
+.refresh-btn:active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(180deg) scale(0.95);
+}
+
+.refresh-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.content {
+  flex: 1;
+  padding: 12px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 12px;
+  border: 2px solid #e3e3e3;
+  border-top: 2px solid #ff9900;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #666;
+  font-size: 13px;
+  text-align: center;
+}
+
+.bsr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seller-info,
+.main-category,
+.sub-categories {
+  background: white;
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.seller-info h3,
+.main-category h3,
+.sub-categories h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #ff9900;
+}
+
+.category-item,
+.seller-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.category-item:last-child,
+.seller-item:last-child {
+  border-bottom: none;
+}
+
+.category-name,
+.seller-label {
+  flex: 1;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.3;
+  margin-right: 10px;
+}
+
+.rank {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff9900;
+  white-space: nowrap;
+}
+
+.main-category .rank {
+  font-size: 14px;
+  color: #e47911;
+}
+
+.no-categories {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 15px 0;
+  font-size: 12px;
+}
+
+.error {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.error p {
+  color: #d32f2f;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.error small {
+  color: #666;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#sub-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sub-category-list .category-item {
+  /* background: #f8f9fa; */
+  padding: 6px 0px;
+  border-radius: 4px;
+  border: none;
+  margin-bottom: 1px;
+}
+
+#sub-category-list .category-item:hover {
+  background: #e9ecef;
+}
+
+.main-category .category-item {
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.main-category .category-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.category-link {
+  color: #0066c0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.category-link:hover {
+  color: #ff9900;
+  text-decoration: underline;
+}
+
+.category-link:visited {
+  color: #551a8b;
+}
+
+.category-link:active {
+  color: #ff7700;
+}
+
+/* 卖家信息样式 */
+.seller-name {
+  color: #0066c0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.seller-name:hover {
+  color: #ff9900;
+  text-decoration: underline;
+}
+
+.seller-name:visited {
+  color: #551a8b;
+}
+
+.seller-name:active {
+  color: #ff7700;
+}
